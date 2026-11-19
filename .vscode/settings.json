@@ -117,7 +117,7 @@
   "cmake.ignoreCMakeListsMissing": true,
   "C_Cpp_Runner.msvcBatchPath": "",
   "clangd.arguments": [
-    "--compile-commands-dir=/Users/franz/GIT_HUB/ITS-BRD-VSC/Programs/Karl/out/Karl/ITSboard/Debug"
+    "--compile-commands-dir=c:\\Users\\danie\\Desktop\\GS-Praktikum\\GS-PraktikumWiSe26\\ITS-BRD-VSC\\Programs\\Aufgabe2\\out\\Aufgabe2\\ITSboard\\Debug"
   ],
   "debug.hideSlowPreLaunchWarning": true,
   "debug.showInStatusBar": "never",
@@ -125,5 +125,12 @@
     "*.s": "arm-debugger.arm",
     "*.c": "c",
     "*.h": "c"
-  }
+  },
+  "python.analysis.extraPaths": [
+    "c:\\Users\\danie\\.vcpkg\\artifacts\\2139c4c6\\debuggers.arm.armdbg\\6.11.0\\sw\\osgi\\plugins\\com.arm.debug.interpreter.jython.api_6.11.0.202608271916"
+  ],
+  "memory-inspector.addressPadding": "32bit",
+  "memory-inspector.groupings.groupsPerRow": "Autofit",
+  "memory-inspector.groupings.MAUsPerGroup": 4,
+  "memory-inspector.scrollingBehavior": "Auto-Append"
 }

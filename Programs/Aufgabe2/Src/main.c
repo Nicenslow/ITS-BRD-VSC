@@ -59,6 +59,7 @@ int main(void) {
    last_display_tick = published.timestamp;
 
    while (1) {
+      //gpio_out_set_measure_pin(true);
       PhaseSample sample = gpio_in_read_phase();
       bool reset_is_down = gpio_in_read_reset_button();
       bool reset_pressed = reset_is_down && !reset_was_down;
@@ -73,6 +74,7 @@ int main(void) {
          published.count = 0;
          published.timestamp = sample.timestamp;
          last_display_tick = sample.timestamp;
+         //gpio_out_set_measure_pin(false);
          continue;
       }
 
@@ -80,6 +82,7 @@ int main(void) {
 
       if (motion_has_error()) {
          gpio_out_show_error(true);
+         //gpio_out_set_measure_pin(false);
          continue;
       }
 
@@ -99,5 +102,6 @@ int main(void) {
       gpio_out_show_count(motion_count());
       gpio_out_show_direction(motion_direction());
       gpio_out_show_error(false);
+      //gpio_out_set_measure_pin(false);
    }
 }
