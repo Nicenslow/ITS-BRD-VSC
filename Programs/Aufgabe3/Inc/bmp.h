@@ -1,6 +1,8 @@
 /**
- * @file    bmp.h
- * @brief   BMP nach den Headern dekodieren und auf dem LCD anzeigen.
+ * @file bmp.h
+ * @author Daniel Biedermann, HAW Hamburg
+ * @date Dezember 2026
+ * @brief BMP nach den Headern dekodieren und auf dem LCD anzeigen.
  */
 
 #ifndef AUFGABE3_BMP_H

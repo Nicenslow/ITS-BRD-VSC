@@ -1,13 +1,15 @@
 /**
- * @file    main.c
- * @brief   Aufgabe 3: BMP per USB empfangen und auf dem LCD anzeigen.
+ * @file main.c
+ * @author Daniel Biedermann, HAW Hamburg
+ * @date Dezember 2026
+ * @brief Aufgabe 3: BMP per USB empfangen und auf dem LCD anzeigen.
  *
- *          Ablauf:
- *            1. Transport waehlen (S7 = USB-CDC, S6 = UART-via-USB)
- *            2. Handshake mit der Python-GUI
- *            3. S5 startet jedes Bild
- *            4. Header pruefen, Bild dekodieren und ausgeben
- *            5. erneut S5 fuer das naechste Bild
+ *        Ablauf:
+ *          1. Transport waehlen (S7 = USB-CDC, S6 = UART-via-USB)
+ *          2. Handshake mit der Python-GUI
+ *          3. S5 startet jedes Bild
+ *          4. Header pruefen, Bild dekodieren und ausgeben
+ *          5. erneut S5 fuer das naechste Bild
  */
 
 #include "LCD_GUI.h"
@@ -27,6 +29,8 @@
  * @retval 0 (wird bei Endlosschleife nicht erreicht)
  */
 int main(void) {
+   transport_t transport;
+
    initITSboard();
    switch_to_168_MHz();
    initTimer();
@@ -36,7 +40,7 @@ int main(void) {
       Error_Handler();
    }
 
-   transport_t transport = ask_transport();
+   transport = ask_transport();
    init_input(transport);
 
    show_s5_hint();
