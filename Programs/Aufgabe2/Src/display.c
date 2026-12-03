@@ -79,9 +79,9 @@ void display_pump(void) {
       lcdGotoXY(VALUE_COLUMN, line->row);
    }
 
-   gpio_out_set_measure_pin(true);
+   // gpio_out_set_measure_pin(true);
    lcdPrintC(line->text[line->next_index]);
-   gpio_out_set_measure_pin(false);
+   // gpio_out_set_measure_pin(false);
    line->next_index++;
 
    if (line->next_index >= line->length) {

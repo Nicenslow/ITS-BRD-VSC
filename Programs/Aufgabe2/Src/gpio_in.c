@@ -17,12 +17,11 @@
 void gpio_in_init(void) {}
 
 PhaseSample gpio_in_read_phase(void) {
+   PhaseSample sample;
+   sample.timestamp = timebase_now();
    uint32_t input_data = GPIOF->IDR;
    unsigned int level_a = (input_data >> CHANNEL_A_PIN) & 1U;
    unsigned int level_b = (input_data >> CHANNEL_B_PIN) & 1U;
-   PhaseSample sample;
-
-   sample.timestamp = timebase_now();
 
    if ((level_a == 0U) && (level_b == 0U)) {
       sample.phase = PHASE_A;
